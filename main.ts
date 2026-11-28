@@ -1,4 +1,4 @@
-// Token Launch Radar (Node 22 / TypeScript Entrypoint).
+// Token Launch Radar Pro (Node 22 / TypeScript Entrypoint).
 //
 // Reads sealed snapshot from /input/snapshot.json (or --input <file|dir>),
 // scores every pre-token protocol with the enhanced multi-factor model in lib/model.ts,
@@ -10,6 +10,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { boardIssue, buildRadar, dataScript, parseSnapshot } from './lib/model.ts';
 import { buildDossier } from './vendor/makefun-board.ts';
+
+const START_TIMESTAMP = Date.now();
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 
@@ -81,6 +83,6 @@ writeFileSync(
 );
 
 process.stdout.write(
-  `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on watchlist, ${board.length} scored (${radar.early_size} early, ${radar.live_size} live)\n` +
+  `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on watchlist, ${board.length} scored (${radar.early_size} early, ${radar.live_size} live) in ${Date.now() - START_TIMESTAMP}ms\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')}, ${join(out, 'screenshots')} and ${join(out, 'dossier.json')}\n`
 );
